@@ -43,7 +43,7 @@ SQL-for-Data-Analyst/
 
 ## 📌 Chi tiết từng phần
 
-### 1. [01-Database](./01-Database)
+### [01-Database](./01-Database)
 - **File:** `AdventureWorks2025.bak` (~47.9 MB)
 - **Hướng dẫn sử dụng:**
   1. Mở **SQL Server Management Studio (SSMS)**.
@@ -57,7 +57,7 @@ SQL-for-Data-Analyst/
      ```
   *(Lưu ý: File `.mdf` và `.ldf` được loại trừ qua `.gitignore` do giới hạn dung lượng của GitHub; chỉ cần file `.bak` là đủ để khôi phục toàn bộ database).*
 
-### 2. [02-45-SQL-Practice-Exercises](./02-45-SQL-Practice-Exercises)
+### [02-45-SQL-Practice-Exercises](./02-45-SQL-Practice-Exercises)
 Bộ **45 bài tập T-SQL thực hành** từ cơ bản đến nâng cao trên `AdventureWorks2025`:
 - [`BAI_TAP_THUC_HANH_SQL.md`](./02-45-SQL-Practice-Exercises/BAI_TAP_THUC_HANH_SQL.md): Đề bài, bản đồ bảng/cột, gợi ý và mốc kết quả đối chiếu.
 - [`DAP_AN_45_BAI_SQL_ADVENTUREWORKS2025.md`](./02-45-SQL-Practice-Exercises/DAP_AN_45_BAI_SQL_ADVENTUREWORKS2025.md): Đáp án đầy đủ kèm giải thích từng bước và từng dòng code.
@@ -71,13 +71,13 @@ Bộ **45 bài tập T-SQL thực hành** từ cơ bản đến nâng cao trên 
   - **Nhóm F (Mini Projects):** Báo cáo kinh doanh năm, Phân tích Khách mới & Khách quay lại, **RFM Segmentation**, **Cohort Retention Analysis**, Đối soát doanh thu Header vs Detail.
   - **Nhóm G:** `DDL/DML` (`CREATE`, `INSERT SELECT`, `ALTER`, `UPDATE`, `DELETE`, `TRANSACTION / ROLLBACK`).
 
-### 3. [03-Case-Study-AdventureWorks2025](./03-Case-Study-AdventureWorks2025)
+### [03-Case-Study-AdventureWorks2025](./03-Case-Study-AdventureWorks2025)
 - **File:** [`CASE_STUDY_ADVENTUREWORKS2025.sql`](./03-Case-Study-AdventureWorks2025/CASE_STUDY_ADVENTUREWORKS2025.sql)
 - **Nội dung:**
   - **Case Study 1 (Sales):** Doanh thu theo vùng, Top 5 sản phẩm, đóng góp tỷ trọng theo Subcategory (nguyên lý 70%), khách hàng chi tiêu cao nhất từng tháng, tháng cao/thấp nhất, tỷ trọng & thứ hạng nhân viên bán hàng.
   - **Case Study 2 (HR):** Đếm nhân viên theo phòng ban, Top 5 nhân viên thâm niên cao nhất từng phòng ban, chức danh có nhiều/ít nhân viên nhất.
 
-### 4. [04-Class-Exercises-and-Tests](./04-Class-Exercises-and-Tests)
+### [04-Class-Exercises-and-Tests](./04-Class-Exercises-and-Tests)
 - Tổng hợp bài tập theo buổi học, bài tập ôn tập (`BTAP_ON.sql`), bài tập nâng cao (Window Functions, Supplier Quality, Inventory chưa bán) và bài kiểm tra (`SQL_Test_LeTanVi.sql`).
 
 ---
