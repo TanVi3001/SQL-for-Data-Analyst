@@ -1,6 +1,6 @@
 # SQL for Data Analyst (SQL Server / T-SQL) 🗄️
 
-Tổng hợp bộ bài tập thực hành, Case Study phân tích dữ liệu kinh doanh & nhân sự, cùng hệ thống truy vấn **T-SQL** trên cơ sở dữ liệu **AdventureWorks2025** trong lộ trình học **Data Analyst (VTI Academy - DASH 2609 HCM)**.
+Tổng hợp bộ bài tập thực hành, Case Study phân tích dữ liệu kinh doanh & nhân sự, cùng hệ thống truy vấn **T-SQL** trên cơ sở dữ liệu **AdventureWorks2025**.
 
 - **Tác giả:** Lê Tấn Vĩ
 - **GitHub:** [@TanVi3001](https://github.com/TanVi3001)
