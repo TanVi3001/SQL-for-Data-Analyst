@@ -1,0 +1,11 @@
+# SQL Server raw database & log files (exceeds GitHub size limits / local runtime files)
+*.mdf
+*.ldf
+*.ndf
+
+# Editor & OS files
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
