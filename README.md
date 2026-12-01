@@ -19,7 +19,8 @@ SQL-for-Data-Analyst/
 │   ├── DAP_AN_45_BAI_SQL_ADVENTUREWORKS2025.md
 │   └── DAP_AN_45_BAI_SQL_ADVENTUREWORKS2025.sql
 ├── 03-Case-Study-AdventureWorks2025/
-│   └── CASE_STUDY_ADVENTUREWORKS2025.sql
+│   ├── CASE_STUDY_ADVENTUREWORKS2025.sql
+│   └── TEST_FINAL_LeTanVi.sql
 ├── 04-Class-Exercises-and-Tests/
 │   ├── BTAP_ON.sql
 │   └── Btap/
@@ -72,7 +73,7 @@ Bộ **45 bài tập T-SQL thực hành** từ cơ bản đến nâng cao trên 
   - **Nhóm G:** `DDL/DML` (`CREATE`, `INSERT SELECT`, `ALTER`, `UPDATE`, `DELETE`, `TRANSACTION / ROLLBACK`).
 
 ### [03-Case-Study-AdventureWorks2025](./03-Case-Study-AdventureWorks2025)
-- **File:** [`CASE_STUDY_ADVENTUREWORKS2025.sql`](./03-Case-Study-AdventureWorks2025/CASE_STUDY_ADVENTUREWORKS2025.sql)
+- **File:** [`CASE_STUDY_ADVENTUREWORKS2025.sql`](./03-Case-Study-AdventureWorks2025/CASE_STUDY_ADVENTUREWORKS2025.sql) & [`TEST_FINAL_LeTanVi.sql`](./03-Case-Study-AdventureWorks2025/TEST_FINAL_LeTanVi.sql) (Bài thi Test Final)
 - **Nội dung:**
   - **Case Study 1 (Sales):** Doanh thu theo vùng, Top 5 sản phẩm, đóng góp tỷ trọng theo Subcategory (nguyên lý 70%), khách hàng chi tiêu cao nhất từng tháng, tháng cao/thấp nhất, tỷ trọng & thứ hạng nhân viên bán hàng.
   - **Case Study 2 (HR):** Đếm nhân viên theo phòng ban, Top 5 nhân viên thâm niên cao nhất từng phòng ban, chức danh có nhiều/ít nhân viên nhất.
