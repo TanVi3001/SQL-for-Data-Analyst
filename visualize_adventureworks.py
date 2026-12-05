@@ -120,6 +120,150 @@ def render_documented(output):
     save(fig, output, "04-catalog-checks")
 
 
+def count_bars(ax, rows, title):
+    labels, values = zip(*rows)
+    bars = ax.bar(labels, values, color=[TEAL, BLUE, "#8397ba"][:len(rows)], width=0.55)
+    ax.bar_label(bars, labels=[vn(v) for v in values], padding=6)
+    ax.set_ylim(0, max(values) * 1.19)
+    ax.yaxis.set_major_formatter(ticker.FuncFormatter(lambda value, _: vn(value)))
+    ax.grid(axis="y", color=GRAY)
+    ax.set_title(title, loc="left", pad=12)
+
+
+def render_exercises(output):
+    """Visualize checkpoints from all seven groups of the 45-exercise answer key."""
+    fig, (ax, bx) = figure("Nhóm A  |  SELECT, lọc và đồng giá",
+                           f"{ANSWER} · Bài 02, 03, 05, 07 và 08")
+    bar_labels(ax, [("Tổng sản phẩm", 504), ("Thiếu màu", 248),
+                    ("Chưa có giá bán", 200), ("Qua bộ lọc bài 03", 61)],
+               "Số dòng theo từng điều kiện", xlabel="Sản phẩm")
+    product_ids = [str(i) for i in range(749, 754)]
+    prices = [3578.27] * len(product_ids)
+    bx.scatter(product_ids, prices, color=TEAL, s=80, zorder=3)
+    bx.set_ylim(0, 4300)
+    bx.annotate("Cùng giá 3.578,27", (2, prices[2]), xytext=(0, 13),
+                textcoords="offset points", ha="center", weight="bold")
+    bx.set(xlabel="ProductID", ylabel="Giá niêm yết")
+    bx.yaxis.set_major_formatter(ticker.FuncFormatter(lambda value, _: vn(value)))
+    bx.grid(axis="y", color=GRAY)
+    bx.set_title("TOP 5 theo giá · năm mã đồng giá", loc="left")
+    save(fig, output, "exercises-a-select-filter")
+
+    fig, (ax, bx) = figure("Nhóm B  |  COUNT, GROUP BY và HAVING",
+                           f"{ANSWER} · Bài 10, 12 và 14")
+    fields = ["Color", "ProductSubcategoryID"]
+    populated = np.array([256, 295])
+    ax.barh(fields, populated, color=TEAL, height=0.47, label="Có giá trị")
+    ax.barh(fields, 504 - populated, left=populated, color="#b7c6df", height=0.47, label="NULL")
+    for i, count in enumerate(populated):
+        ax.text(count / 2, i, str(count), va="center", ha="center", color="white", weight="bold")
+        ax.text((504 + count) / 2, i, str(504 - count), va="center", ha="center")
+    ax.invert_yaxis()
+    ax.set_xlim(0, 504)
+    ax.set_xlabel("Sản phẩm")
+    ax.set_title("COUNT(cột) chỉ đếm giá trị khác NULL", loc="left")
+    ax.legend(frameon=False, loc="center", ncol=2)
+    count_bars(bx, [("Khách mua\n2024", 11_145), ("Khách đạt\nngưỡng 100.000", 139)],
+               "HAVING lọc còn 139 khách sau khi cộng doanh thu")
+    bx.set_ylabel("Khách")
+    save(fig, output, "exercises-b-aggregate-having")
+
+    fig, (ax, bx) = figure("Nhóm C  |  JOIN và cấp dữ liệu",
+                           f"{ANSWER} · Bài 16, 17, 18, 20, 21 và 28")
+    stages = [("Đơn đã giao", 14_244), ("Dòng chi tiết", 56_721), ("Đơn vị hàng bán", 131_936)]
+    count_bars(ax, stages,
+               "Ba cấp đo trong báo cáo bán hàng 2024")
+    bar_labels(bx, [("Mua trong 2024", 11_145), ("Từng mua ngoài 2024", 7_974), ("Chưa từng mua", 701)],
+               "Ba nhóm loại trừ nhau trên 19.820 khách", xlabel="Khách", color=TEAL)
+    save(fig, output, "exercises-c-join-grain")
+
+    fig, (ax, bx) = figure("Nhóm D  |  Subquery, EXISTS và UNION ALL",
+                           f"{ANSWER} · Bài 25, 26, 27 và 31")
+    bar_labels(ax, [("Trên giá TB toàn bộ giá dương", 112), ("Trên giá TB cùng danh mục con", 116)],
+               "Hai phép so giá với tập tham chiếu khác nhau", xlabel="Sản phẩm")
+    periods = ["2023", "2024"]
+    buyers = [3155, 11145]
+    bx.hlines(periods, 0, buyers, color="#b7c6df", lw=3)
+    bx.scatter(buyers, periods, color=TEAL, s=88, zorder=3)
+    for period, buyer_count in zip(periods, buyers):
+        bx.annotate(vn(buyer_count), (buyer_count, period), xytext=(8, 0),
+                    textcoords="offset points", va="center", weight="bold")
+    bx.scatter([5796], ["2024"], color=GOLD, s=70, zorder=3)
+    bx.annotate("5.796 mua Bikes", (5796, "2024"), xytext=(0, 14),
+                textcoords="offset points", ha="center", color=GOLD)
+    bx.invert_yaxis()
+    bx.set_xlim(0, 14_000)
+    bx.set_xlabel("Khách mua trong từng năm")
+    bx.xaxis.set_major_formatter(ticker.FuncFormatter(lambda value, _: vn(value)))
+    bx.grid(axis="x", color=GRAY)
+    bx.set_title("UNION ALL ghép thành 14.300 dòng", loc="left")
+    save(fig, output, "exercises-d-subqueries-and-sets")
+
+    fig, (ax, bx) = figure("Nhóm E  |  Window functions và bố cục Pivot",
+                           f"{ANSWER} · Bài 35–38 · Minh họa cấu trúc kết quả năm 2024")
+    months = np.arange(1, 13)
+    ax.scatter(months[0], 0, s=128, facecolors="none", edgecolors=GOLD, linewidths=2, label="Chưa có kỳ trước")
+    ax.scatter(months[1:], [0] * 11, s=78, color=TEAL, label="Có kỳ trước để so sánh")
+    ax.set_xticks(months, [f"{m:02d}" for m in months])
+    ax.set_xlim(.4, 12.6)
+    ax.set_ylim(-.5, .55)
+    ax.set_yticks([])
+    ax.set_xlabel("Tháng trong năm 2024")
+    ax.legend(loc="lower left", frameon=False)
+    ax.spines["left"].set_visible(False)
+    ax.set_title("LAG · tháng 01 có PreviousRevenue = NULL", loc="left")
+    bx.imshow(np.zeros((10, 12)), vmin=0, vmax=1, cmap=matplotlib.colors.ListedColormap(["#c7d9f2"]), aspect="auto")
+    bx.set_xticks(np.arange(12), [f"{m:02d}" for m in months])
+    bx.set_yticks([0, 4, 9], ["1", "5", "10"])
+    bx.set_xticks(np.arange(-.5, 12, 1), minor=True)
+    bx.set_yticks(np.arange(-.5, 10, 1), minor=True)
+    bx.tick_params(which="minor", length=0)
+    bx.grid(which="minor", color="white", linewidth=1.2)
+    bx.text(5.5, 4.5, "120 ô báo cáo\nVùng × tháng", va="center", ha="center",
+            fontsize=14, weight="bold", bbox={"facecolor": "white", "edgecolor": "none", "pad": 8})
+    bx.set(xlabel="Tháng", ylabel="Vùng (thứ tự dòng)")
+    bx.set_title("Pivot · lưới 10 vùng × 12 tháng", loc="left")
+    save(fig, output, "exercises-e-window-and-pivot")
+
+    fig, (ax, bx) = figure("Nhóm F  |  Cohort và đối soát tiền hàng",
+                           f"{ANSWER} · Bài 42 và 43")
+    count_bars(ax, [("01/2024", 295), ("02/2024", 265)], "Quy mô hai cohort đầu năm")
+    ax.set_ylabel("Khách tại tháng mua đầu tiên")
+    max_diff, threshold = 0.000050, 0.01
+    bx.hlines(0, max_diff, threshold, lw=3, color="#b7c6df")
+    bx.scatter([max_diff, threshold], [0, 0], s=115, color=[TEAL, GOLD], zorder=3)
+    bx.set_xscale("log")
+    bx.set_xlim(0.000022, 0.04)
+    bx.set_xticks([0.0001, 0.001, 0.01], ["0,0001", "0,001", "0,01"])
+    bx.set_ylim(-1, 1)
+    bx.set_yticks([])
+    bx.spines["left"].set_visible(False)
+    bx.grid(axis="x", color=GRAY)
+    bx.annotate("Lệch tối đa\n0,000050", (max_diff, 0), xytext=(6, 20), textcoords="offset points")
+    bx.annotate("Ngưỡng\n0,01", (threshold, 0), xytext=(-6, 20), textcoords="offset points", ha="right")
+    bx.set_xlabel("Chênh lệch tiền tuyệt đối · thang log")
+    bx.set_title("0 trên 31.465 đơn vượt ngưỡng", loc="left")
+    save(fig, output, "exercises-f-cohort-and-reconciliation")
+
+    fig, (ax, bx) = figure("Nhóm G  |  DDL, DML và ROLLBACK",
+                           f"{ANSWER} · Bài 44–45 · Bảng tạm 20 sản phẩm thực hành")
+    phases = ["Trước", "Sau UPDATE", "Sau DELETE", "Sau ROLLBACK"]
+    row_counts = [20, 20, 15, 20]
+    ax.step(phases, row_counts, where="post", lw=2.8, color=BLUE)
+    ax.scatter(phases, row_counts, color=TEAL, s=66, zorder=3)
+    for i, count in enumerate(row_counts):
+        ax.annotate(str(count), (i, count), xytext=(0, 8), textcoords="offset points", ha="center")
+    ax.set_ylim(12, 23)
+    ax.set_ylabel("Dòng trong bảng tạm")
+    ax.grid(axis="y", color=GRAY)
+    ax.set_title("Số dòng qua từng bước của transaction", loc="left")
+    bar_labels(bx, [("UPDATE", 5), ("DELETE", 5), ("EXCEPT trước → sau", 0), ("EXCEPT sau → trước", 0)],
+               "Dòng bị tác động và kiểm tra sau rollback", xlabel="Dòng", color=TEAL)
+    save(fig, output, "exercises-g-transaction")
+
+
+
+
 def query(connection, sql, *parameters):
     cursor = connection.cursor()
     try:
@@ -311,6 +455,7 @@ def main():
         parser.error("--live requires ADVENTUREWORKS_ODBC.")
     args.out.mkdir(parents=True, exist_ok=True)
     render_documented(args.out)
+    render_exercises(args.out)
     if args.live:
         render_live(connection_string, args.year, args.out)
 

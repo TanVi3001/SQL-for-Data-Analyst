@@ -82,6 +82,52 @@ Bộ **45 bài tập T-SQL thực hành** từ cơ bản đến nâng cao trên 
 
 **Khách hàng và RFM.** Tháng 01/2024 có **295 khách mới (73,75%)** và **105 khách quay lại (26,25%)**. RFM dùng mốc và quy tắc riêng của bài 41. Trong **19.119 khách** được phân nhóm, có **477 VIP (2,5%)** và **8.762 khách cần chăm sóc (45,8%)**. Tỷ lệ khách quay lại trong donut dùng mẫu số là khách mua trong tháng, còn tỷ lệ giữ chân cohort dùng quy mô của nhóm khách ở tháng mua đầu tiên.
 
+#### Bộ biểu đồ cho 45 bài SQL
+
+Bảy cụm dưới đây bao phủ các nhóm A–G, mỗi cụm có hai góc nhìn và liên kết tới câu tương ứng. Các số lấy từ phần đối chiếu trong đáp án hoặc được tính từ những mốc đó. [Xem mã nguồn Matplotlib](./visualize_adventureworks.py).
+
+**A · SELECT, WHERE, NULL và TOP** · [Bài 02–08](./02-45-SQL-Practice-Exercises/DAP_AN_45_BAI_SQL_ADVENTUREWORKS2025.md#bai-02)
+
+![Nhóm A, số sản phẩm qua từng điều kiện và biểu đồ điểm cho năm mã đồng giá](./assets/charts/exercises-a-select-filter.png)
+
+Bộ lọc bài 03 trả **61 trên 504 sản phẩm**. Có **248 mã thiếu màu** và **200 mã chưa có giá bán**. Hai điều kiện này có thể giao nhau. Năm mã **749–753** đều có giá **3.578,27**, nên thứ tự phụ theo `ProductID` giúp `TOP (5)` cho kết quả xác định khi đồng giá.
+
+**B · COUNT, GROUP BY và HAVING** · [Bài 10–14](./02-45-SQL-Practice-Exercises/DAP_AN_45_BAI_SQL_ADVENTUREWORKS2025.md#bai-10)
+
+![Nhóm B, cột chồng giá trị NULL và số khách vượt ngưỡng doanh thu](./assets/charts/exercises-b-aggregate-having.png)
+
+`COUNT(*)` đếm **504 sản phẩm**, trong khi `COUNT(Color)` đếm **256** và `COUNT(ProductSubcategoryID)` đếm **295** vì hai cột có số dòng `NULL` khác nhau. Sau khi tổng hợp tiền hàng theo khách, `HAVING` giữ **139 trong 11.145 khách mua năm 2024 (1,25%)** với doanh thu từ 100.000 trở lên.
+
+**C · JOIN, cấp dữ liệu và khách không có đơn** · [Bài 16–22](./02-45-SQL-Practice-Exercises/DAP_AN_45_BAI_SQL_ADVENTUREWORKS2025.md#bai-16)
+
+![Nhóm C, cấp đơn hàng, dòng chi tiết, số lượng bán và cơ cấu lịch sử mua của khách](./assets/charts/exercises-c-join-grain.png)
+
+**14.244 đơn**, **56.721 dòng chi tiết** và **131.936 đơn vị hàng** là ba chỉ số khác nhau. Sau khi nối cấp đơn với chi tiết, một `SalesOrderID` có thể xuất hiện nhiều lần. Trong **8.675 khách không mua năm 2024**, có **7.974 khách từng mua ngoài năm 2024** và **701 khách chưa từng mua**.
+
+**D · Subquery, EXISTS và UNION ALL** · [Bài 25–31](./02-45-SQL-Practice-Exercises/DAP_AN_45_BAI_SQL_ADVENTUREWORKS2025.md#bai-25)
+
+![Nhóm D, hai điều kiện so giá và biểu đồ lollipop số khách theo năm](./assets/charts/exercises-d-subqueries-and-sets.png)
+
+So giá với trung bình toàn bộ sản phẩm có giá dương trả **112 mã**, còn so với trung bình của danh mục con trả **116 mã**. Hai kết quả dùng tập tham chiếu khác nhau, nên chênh lệch số dòng chưa cho biết chính xác mã nào thay đổi. Bài 27 cho thấy **5.796 khách mua Bikes** năm 2024. Bài 31 có **3.155 khách năm 2023** và **11.145 khách năm 2024**, ghép bằng `UNION ALL` thành **14.300 dòng**. Để biết số khách mua cả hai năm, lấy số đó trừ số dòng từ `UNION`.
+
+**E · Window functions và báo cáo theo tháng** · [Bài 35–38](./02-45-SQL-Practice-Exercises/DAP_AN_45_BAI_SQL_ADVENTUREWORKS2025.md#bai-35)
+
+![Nhóm E, dải tháng có kỳ so sánh của LAG và lưới bố cục Pivot](./assets/charts/exercises-e-window-and-pivot.png)
+
+Tháng 01 có `PreviousRevenue = NULL`. Từ tháng 02 mới có kỳ trước để tính tăng trưởng. Doanh thu lũy kế cuối năm đạt **43.671.889,50**. Lưới bên phải minh họa bố cục **10 vùng × 12 tháng** của bài 38. Màu ô chỉ đánh dấu vị trí, không mã hóa doanh thu từng ô.
+
+**F · Cohort và đối soát Header–Detail** · [Bài 42–43](./02-45-SQL-Practice-Exercises/DAP_AN_45_BAI_SQL_ADVENTUREWORKS2025.md#bai-42)
+
+![Nhóm F, quy mô hai cohort và khoảng cách tới ngưỡng đối soát trên thang log](./assets/charts/exercises-f-cohort-and-reconciliation.png)
+
+Cohort tháng 01 có **295 khách** và cohort tháng 02 có **265 khách**. Đây là mẫu số để tính retention cho từng cohort. Khi so tiền hàng ở cấp đơn, **0 trên 31.465 đơn** vượt ngưỡng **0,01**. Chênh lệch tuyệt đối lớn nhất là **0,000050**, bằng **0,5%** ngưỡng đối soát.
+
+**G · DDL, DML và ROLLBACK** · [Bài 44–45](./02-45-SQL-Practice-Exercises/DAP_AN_45_BAI_SQL_ADVENTUREWORKS2025.md#bai-44)
+
+![Nhóm G, đường bậc thang theo dõi số dòng và biểu đồ tác động của transaction](./assets/charts/exercises-g-transaction.png)
+
+Bảng tạm bắt đầu với **20 dòng**. `UPDATE` đổi ghi chú của **5 dòng** và `DELETE` làm bảng còn **15 dòng** trong transaction. Sau `ROLLBACK`, bảng có lại **20 dòng** và cả hai phép `EXCEPT` đều trả **0 dòng khác biệt**.
+
 ### [03-Case-Study-AdventureWorks2025](./03-Case-Study-AdventureWorks2025)
 - **File:** [`CASE_STUDY_ADVENTUREWORKS2025.sql`](./03-Case-Study-AdventureWorks2025/CASE_STUDY_ADVENTUREWORKS2025.sql) & [`TEST_FINAL_LeTanVi.sql`](./03-Case-Study-AdventureWorks2025/TEST_FINAL_LeTanVi.sql) (Bài thi Test Final)
 - **Nội dung:**
@@ -106,7 +152,7 @@ Script case study dùng mốc đề bài **2013**. Phần ghi chú trong SQL cho
 
 ## Tạo biểu đồ với Python
 
-[visualize_adventureworks.py](./visualize_adventureworks.py) dùng Matplotlib để tạo bốn ảnh trên từ các số đối chiếu được ghi trong đáp án. Chạy ở thư mục gốc của repo.
+[visualize_adventureworks.py](./visualize_adventureworks.py) dùng Matplotlib để tạo 11 ảnh, gồm 7 cụm cho bộ 45 bài, từ các số đối chiếu được ghi trong đáp án. Chạy ở thư mục gốc của repo.
 
 ```powershell
 python -m pip install matplotlib
