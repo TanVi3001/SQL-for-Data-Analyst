@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 """Render the AdventureWorks portfolio charts from documented checks or SQL Server."""
 import argparse
 from datetime import date
